@@ -1,0 +1,51 @@
+name: EventStamp
+version: 1.0.0
+main: com.eventstamp.bukkit.EventStampBukkitPlugin
+api-version: '1.13'
+softdepend: [LuckPerms]
+description: Save timestamps for recordings and export them for ReplayMod alignment.
+
+# Check each action in the command handler so roles and LuckPerms can decide first.
+commands:
+  stamp:
+    description: Create a timestamp
+    usage: /stamp [category] [description] or /stamp at <x> <y> <z> [description]
+  stamps:
+    description: List, undo, export or manage timestamps
+    usage: |
+      /stamps [list] [--last 1..50] [--category id] [--player name] [--session uuid]
+      /stamps undo or /stamps export [format] [own|team|all]
+      /stamps session [info|start|stop|list]
+      /stamps config [player-death|boss-kills|kills on|off]
+  stampundo:
+    description: Undo your last timestamp
+    usage: /stampundo
+  stampexport:
+    description: Write a session export to the plugin's exports folder
+    usage: /stampexport [json|csv|tsv|youtube|markers|replaymod|flashback] [own|team|all]
+
+permissions:
+  eventstamp.*:
+    default: op
+    children:
+      eventstamp.create: true
+      eventstamp.view.own: true
+      eventstamp.view.team: true
+      eventstamp.view.all: true
+      eventstamp.undo.own: true
+      eventstamp.export: true
+      eventstamp.admin: true
+  eventstamp.create:
+    default: true
+  eventstamp.view.own:
+    default: true
+  eventstamp.undo.own:
+    default: true
+  eventstamp.view.team:
+    default: op
+  eventstamp.view.all:
+    default: op
+  eventstamp.export:
+    default: op
+  eventstamp.admin:
+    default: op

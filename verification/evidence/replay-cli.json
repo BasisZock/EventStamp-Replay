@@ -1,0 +1,87 @@
+{
+  "method": "replay_check.verify using java -jar and the recording's own ReplayStudio build",
+  "jar_sha256": {
+    "eventstamp-bukkit-1.0.0.jar": "dad3e2c82a8cedd28ae3b7fddd0ee2c5b26d9788f8639ddbea1a888450ca9e07",
+    "eventstamp-bungee-1.0.0.jar": "d22f4935eed5845f67705aa2bc99722511d79343bd54cb8e90bfe19e8dfb4859",
+    "eventstamp-fabric-1.0.0.jar": "527e20d9c9c39173ce49f81201d72b85ebaac7a8d3f619f906d965ff4d688e7e",
+    "eventstamp-fabric-legacy-1.0.0.jar": "5b0f405aae30b235d969cc6abfc2d30b6c01c8871c2a36812ea0d357392f8bf7",
+    "eventstamp-fabric26-1.0.0.jar": "aab074b5d76eb762b6f0b032525df6a9145377ec31e283ff9527ca47de65f35a",
+    "eventstamp-forge-1.0.0.jar": "0e460c53f857263766113d8c5bcd3979fd6ee422e39518d448ba053058b75f05",
+    "eventstamp-forge-legacy-1.0.0.jar": "2a044278388a275c923f416ba21bedeb6e14ceba9b311cdc94b823591739f97e",
+    "eventstamp-neoforge-1.0.0.jar": "001180f627da1873ca79fe2f8035fdd709ab0d6614bdf4685c888a29f008cbe5",
+    "eventstamp-velocity-1.0.0.jar": "28ee04c23820b2ce328bc254de403b754e4b14abefd80097a7b4c3cabe5f91d2"
+  },
+  "operations": [
+    "compare JSON against original",
+    "import JSONL with +250 ms",
+    "compare JSON against copy with +250 ms",
+    "repeat import with JSON"
+  ],
+  "checks": [
+    "native and imported names, times and camera positions",
+    "original file and all non-marker entries unchanged",
+    "two matches before and after shift",
+    "repeat import leaves both files unchanged"
+  ],
+  "recordings": {
+    "fabric-1.20.1": {
+      "source_sha256": "5f294dc29ea4985c4b3653d8e9684c12bdb22723559dbd9b74a0c589601d3367",
+      "journal_sha256": "b048bb8a0c1cb48e8ca13132fdc77bc17f304ed39b38fe840dd4b7e7987afa3b",
+      "replaymod": "replaymod-1.20.1-2.6.28.jar",
+      "packet_sha256": "7c5cd35116df1723af7ed566ac635cad1de286999cdd09cf53e41e976d2e19ca",
+      "native_ms": [
+        4045,
+        5183,
+        6321
+      ],
+      "imported_ms": [
+        4045,
+        5183,
+        5433,
+        6321,
+        6571
+      ],
+      "passed_jars": 9
+    },
+    "forge-1.8.9": {
+      "source_sha256": "88bbfd5652166b1d8ddef945075e68d488135c4eac1f851c7a4ab165fef7b0c2",
+      "journal_sha256": "00c32108a3946c6083b2e3e9479a95a82a591379f05a56de28947402c0752dde",
+      "replaymod": "replaymod-1.8.9-2.6.28.jar",
+      "packet_sha256": "4bccfed07d1ac4e8227a3f3688b378fdaac52146d67fe5da19f065f4ab58210a",
+      "native_ms": [
+        5590,
+        6785,
+        7952
+      ],
+      "imported_ms": [
+        5590,
+        6785,
+        7035,
+        7952,
+        8202
+      ],
+      "passed_jars": 9
+    },
+    "fabric-26.1": {
+      "source_sha256": "bf0d7495dee650bdd8b4d4cc33b31ccc0f9c79b67e4347acc2a9f3ce00a2f992",
+      "journal_sha256": "b97c6b249e3897795ebc70a19deac7baeb51060b94d43b11ec08a1f58296923a",
+      "replaymod": "replaymod-26.1-2.6.28.jar",
+      "packet_sha256": "f3b8a10d5a5577ba3b4ee1c449ff5e1b360510cf79bf37f45adcb9b8fb0237c9",
+      "native_ms": [
+        3641,
+        4742,
+        5909
+      ],
+      "imported_ms": [
+        3641,
+        4742,
+        4992,
+        5909,
+        6159
+      ],
+      "passed_jars": 9
+    }
+  },
+  "status": "PASS",
+  "tests": 27
+}

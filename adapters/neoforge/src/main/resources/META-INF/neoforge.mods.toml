@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-only"
+
+[[mods]]
+modId="eventstamp"
+version="1.0.0"
+displayName="EventStamp"
+description="Mark moments while recording, compare timestamps and add markers to ReplayMod replays."
+
+[[dependencies.eventstamp]]
+modId="minecraft"
+type="required"
+versionRange="[1.21,1.21.6)"
+ordering="NONE"
+side="CLIENT"

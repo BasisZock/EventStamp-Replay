@@ -1,0 +1,29 @@
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+repositories {
+    maven {
+        url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/'
+        content { includeGroup 'org.spigotmc' }
+    }
+}
+
+dependencies {
+    implementation project(':core')
+    compileOnly('org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT') { transitive = false }
+    compileOnly 'net.luckperms:api:5.4'
+    testImplementation('org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT:shaded') { transitive = false }
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:5.20.0'
+}
+
+base.archivesName = 'eventstamp-bukkit'
+
+// Use the test JVM's own Mockito jar. Dynamic attachment can be disabled on newer JDKs.
+test {
+    doFirst {
+        jvmArgs "-javaagent:${classpath.find { it.name.startsWith('mockito-core-') }}"
+    }
+}

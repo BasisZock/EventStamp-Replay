@@ -1,0 +1,9 @@
+[
+  {
+    "modid": "eventstamp",
+    "name": "EventStamp",
+    "version": "1.0.0",
+    "description": "Mark moments while recording, compare timestamps and add markers to ReplayMod replays.",
+    "license": "GPL-3.0-only"
+  }
+]

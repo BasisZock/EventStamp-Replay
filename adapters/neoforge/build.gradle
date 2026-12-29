@@ -1,0 +1,23 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+sourceSets.main.java.srcDir '../forge-modern/src/shared/java'
+
+neoForge {
+    enable {
+        version = '21.1.209'
+        disableRecompilation = true
+    }
+}
+
+dependencies {
+    implementation project(':client')
+}
+
+jar {
+    archiveBaseName = 'eventstamp-neoforge'
+    from project(':core').sourceSets.main.output
+    from project(':client').sourceSets.main.output
+}

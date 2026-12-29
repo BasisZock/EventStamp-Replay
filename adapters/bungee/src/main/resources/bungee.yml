@@ -1,0 +1,5 @@
+name: EventStamp
+version: 1.0.0
+main: com.eventstamp.bungee.EventStampBungeePlugin
+author: EventStamp Team
+description: EventStamp proxy aggregation plugin for BungeeCord/Waterfall.

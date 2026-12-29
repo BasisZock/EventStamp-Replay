@@ -1,0 +1,35 @@
+base.archivesName = 'eventstamp-fabric26'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// Since 26.1 Minecraft ships unobfuscated. Compile directly against Mojang's client.
+repositories {
+    ivy {
+        url = 'https://piston-data.mojang.com/v1/objects'
+        patternLayout { artifact '[revision]/[artifact].[ext]' }
+        metadataSources { artifact() }
+        content { includeModule 'com.mojang', 'client' }
+    }
+    maven {
+        url = 'https://libraries.minecraft.net'
+        content { includeGroup 'com.mojang' }
+    }
+    maven {
+        url = 'https://maven.fabricmc.net'
+        content { includeGroup 'net.fabricmc'; includeGroup 'net.fabricmc.fabric-api' }
+    }
+}
+
+dependencies {
+    implementation project(':client')
+    compileOnly 'com.mojang:client:191771837687b766537a8c4607cb6fad79c533a1'
+    compileOnly 'com.mojang:brigadier:1.3.10'
+    compileOnly 'it.unimi.dsi:fastutil:8.5.18'
+    compileOnly 'org.jspecify:jspecify:1.0.0'
+    compileOnly 'net.fabricmc:fabric-loader:0.18.4'
+    compileOnly 'net.fabricmc.fabric-api:fabric-command-api-v2:3.0.5+e2bdee7847'
+}
+
+jar {
+    from project(':client').sourceSets.main.output
+    from project(':core').sourceSets.main.output
+}

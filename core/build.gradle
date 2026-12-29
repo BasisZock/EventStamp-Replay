@@ -1,0 +1,9 @@
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+dependencies {
+    // Zero runtime external dependencies for maximum cross-loader compatibility
+    testImplementation 'junit:junit:4.13.2'
+}

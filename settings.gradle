@@ -1,0 +1,23 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.neoforged.net/releases' }
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'eventstamp'
+include 'core', 'client'
+include 'adapters:bukkit-common', 'adapters:bungee', 'adapters:velocity'
+include 'adapters:forge-legacy'
+
+// Only resolve Minecraft development tools for the requested modern loaders.
+def loaders = ['fabric-legacy', 'fabric', 'fabric26', 'forge-modern', 'neoforge']
+def requested = providers.gradleProperty('mods').getOrElse('')
+if (requested) {
+    (requested == 'all' ? loaders : requested.split(',')).each { loader ->
+        if (!loaders.contains(loader)) throw new GradleException("Unknown loader '$loader'. Choose $loaders or all.")
+        include "adapters:$loader"
+    }
+}

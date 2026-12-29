@@ -1,0 +1,19 @@
+# Gradle and build output
+.gradle/
+build/
+out/
+bin/
+release/*.zip
+
+# Local runs and developer settings
+run/
+runs/
+logs/
+*.log
+.env
+.env.*
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

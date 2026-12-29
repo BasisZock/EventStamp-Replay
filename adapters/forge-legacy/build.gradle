@@ -1,0 +1,24 @@
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+repositories {
+    maven {
+        url = 'https://maven.minecraftforge.net/'
+        content { includeModule 'net.minecraftforge', 'forge' }
+    }
+}
+
+dependencies {
+    implementation project(':client')
+    compileOnly 'net.minecraftforge:forge:1.12.2-14.23.5.2860:universal@jar'
+}
+
+jar {
+    archiveBaseName = 'eventstamp-forge-legacy'
+    from project(':core').sourceSets.main.output
+    from(project(':client').sourceSets.main.output) {
+        exclude 'com/eventstamp/client/LocalCommands*.class'
+    }
+}

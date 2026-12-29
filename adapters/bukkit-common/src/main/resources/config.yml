@@ -1,0 +1,37 @@
+# Set a unique name per backend if you run multiple servers.
+server-name: ""
+
+# Set to false to disable bStats. No recording or stamp data is sent.
+bstats: true
+
+auto-stamps:
+  player-death: true
+  boss-kills: true
+  kills: false
+
+capture:
+  position: true
+  player-state: true
+  # Set either value to 0 to disable nearby player snapshots.
+  nearby-radius: 20
+  nearby-limit: 8
+
+categories: [KILL, DEATH, BUILD, DISCOVERY, PVP, BOSS, FUNNY, HIGHLIGHT, CUSTOM]
+
+# Optional roles by player UUID. A minus sign denies a permission.
+# roles:
+#   recorder: [eventstamp.create, eventstamp.export, '-eventstamp.view.all']
+# player-roles:
+#   '00000000-0000-0000-0000-000000000001': recorder
+
+# Only enable with EventStamp installed on every proxy and no direct joins.
+# Full records travel over a player connection and could reach the client
+# if the proxy does not intercept them. At least one player must be online.
+proxy:
+  enabled: false
+
+# Local, read-only API. Set a private token before enabling.
+api:
+  enabled: false
+  port: 8088
+  token: ""

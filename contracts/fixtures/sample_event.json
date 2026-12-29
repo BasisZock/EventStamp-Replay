@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "11111111-2222-3333-4444-555555555555",
+  "session_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+  "category": "BOSS",
+  "description": "Defeated the Ender Dragon with punch bow",
+  "tags": ["dragon", "end", "fight"],
+  "timestamp_utc": "2026-11-06T19:55:00.000Z",
+  "game_ticks": 12450,
+  "monotonic_time_ms": 622500,
+  "recording_time_ms": 45000,
+  "authority": "SERVER",
+  "player": {
+    "uuid": "069a79f4-44e9-4726-a5be-fca90e38aaf5",
+    "name": "Notch",
+    "team": "RedTeam"
+  },
+  "position": {
+    "x": 0.5,
+    "y": 64.0,
+    "z": 0.5,
+    "yaw": 180.0,
+    "pitch": 0.0
+  },
+  "player_state": {
+    "health": 20.0,
+    "hunger": 20,
+    "active_effects": ["minecraft:regeneration", "minecraft:strength"]
+  },
+  "nearby_players": [
+    {
+      "uuid": "6162f35a-4a27-426f-99c1-6c1e94c61134",
+      "name": "Dinnerbone",
+      "distance": 8.5
+    }
+  ],
+  "provenance": {
+    "server_name": "Hub-01",
+    "world_name": "world_the_end",
+    "dimension": "the_end"
+  },
+  "environment": {
+    "eventstamp_version": "1.0.0",
+    "minecraft_version": "1.21.4",
+    "platform": "Paper"
+  }
+}

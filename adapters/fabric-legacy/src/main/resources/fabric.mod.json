@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "eventstamp",
+  "version": "${version}",
+  "name": "EventStamp",
+  "license": "GPL-3.0-only",
+  "description": "Mark moments while recording, compare timestamps and add markers to ReplayMod replays.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.eventstamp.fabric.EventStampClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.6",
+    "fabric-command-api-v1": ">=1.1.1",
+    "minecraft": ">=1.16.2 <=1.18.2",
+    "java": ">=8"
+  }
+}

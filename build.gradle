@@ -1,0 +1,81 @@
+plugins {
+    id 'base'
+    id 'com.gradleup.shadow' version '9.2.2' apply false
+}
+
+allprojects {
+    group = 'com.eventstamp'
+    version = '1.0.0'
+}
+
+def bstatsPlatforms = ['bukkit-common': 'bukkit', bungee: 'bungeecord', velocity: 'velocity']
+subprojects {
+    if (name == 'adapters') return
+    apply plugin: 'java-library'
+    repositories { mavenCentral() }
+    tasks.withType(Jar).configureEach {
+        from rootProject.file('LICENSE')
+        manifest.attributes('SPDX-License-Identifier': 'GPL-3.0-only')
+        if (project.name != 'client') {
+            manifest.attributes('Main-Class': 'com.eventstamp.core.replay.ReplayTool')
+        }
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+    if (name in ['core', 'client', 'bukkit-common', 'bungee', 'forge-legacy']) {
+        tasks.named('compileJava') { options.release = 8 }
+    }
+    if (bstatsPlatforms.containsKey(name)) {
+        apply plugin: 'com.gradleup.shadow'
+        dependencies { implementation "org.bstats:bstats-${bstatsPlatforms[project.name]}:3.2.1" }
+        // Keep the normal jar entry point but only produce the self-contained plugin.
+        jar {
+            enabled = false
+            dependsOn shadowJar
+        }
+        shadowJar {
+            archiveClassifier = ''
+            relocate 'org.bstats', 'com.eventstamp.lib.bstats'
+            from(rootProject.file('adapters/licenses/bstats.txt')) { into 'META-INF/licenses' }
+        }
+    }
+    if (name.startsWith('fabric')) {
+        def modVersion = project.version
+        processResources {
+            inputs.property 'version', modVersion
+            filesMatching('fabric.mod.json') { expand(version: modVersion) }
+        }
+    }
+    tasks.withType(Test).configureEach {
+        useJUnit()
+        testLogging { events 'failed', 'skipped' }
+    }
+}
+
+// Only installable JARs belong in the distribution, never a development/mapped JAR.
+tasks.register('dist', Sync) {
+    dependsOn ':core:test', ':client:test', ':adapters:bukkit-common:test'
+    into layout.buildDirectory.dir('dist')
+    from 'README.md', 'LICENSE'
+    from(rootDir) {
+        include 'branding/EventStamp-Canva.png', 'docs/server.md', 'docs/images/*.png', 'verification/client-compatibility.md',
+                'verification/replay-compatibility.md', 'verification/evidence/replay-cli.json',
+                'verification/CANARY_PROBES_REVIEW.md', 'verification/network-test.md', 'adapters/licenses/bstats.txt',
+                'contracts/exporter_contract.md'
+    }
+    project(':adapters').subprojects.each { adapter ->
+        def packaging = ['fabric-legacy': 'remapJar', fabric: 'remapJar', 'forge-modern': 'reobfJar'].get(adapter.name, 'jar')
+        dependsOn "${adapter.path}:$packaging"
+        from(adapter.layout.buildDirectory.dir('libs')) {
+            include "eventstamp-*-${project.version}.jar"
+        }
+    }
+}
+if (providers.gradleProperty('mods').getOrElse('') == 'all') {
+    tasks.register('bundle', Zip) {
+        archiveFileName = "EventStamp-${project.version}.zip"
+        destinationDirectory = layout.projectDirectory.dir('release')
+        from tasks.named('dist')
+    }
+}

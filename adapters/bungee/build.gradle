@@ -1,0 +1,14 @@
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+dependencies {
+    implementation project(':core')
+    compileOnly('net.md-5:bungeecord-api:1.16-R0.4') {
+        exclude group: 'net.md-5', module: 'brigadier'
+    }
+}
+
+base.archivesName = 'eventstamp-bungee'
+sourceSets.main.java.srcDir '../proxy-common/src/main/java'
